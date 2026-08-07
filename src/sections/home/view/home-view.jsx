@@ -10,6 +10,7 @@ import { HomeHero } from '../home-hero';
 import { HomeAbout } from '../home-about';
 import { HomeStats } from '../home-stats';
 import { HomePricing } from '../home-pricing';
+import { HomeBuilder } from '../../builder/home-builder';
 import { HomeFeatures } from '../home-features';
 import { HomeHowItWorks } from '../home-how-it-works';
 import { HomeTestimonials } from '../home-testimonials';
@@ -39,6 +40,7 @@ export function HomeView() {
       <BackToTop />
 
       <HomeHero />
+      <HomeBuilder />
       <HomeStats />
       <HomeFeatures />
       <HomeHowItWorks />

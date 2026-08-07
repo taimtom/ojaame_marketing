@@ -27,6 +27,7 @@ const LINKS = [
       { name: 'About us', href: paths.about },
       { name: 'Contact us', href: '/#contact' },
       { name: 'Pricing', href: '/#pricing' },
+      { name: 'Ojaame Mart', href: 'https://mart.ojaa.me' },
       { name: 'FAQs', href: paths.faqs },
     ],
   },

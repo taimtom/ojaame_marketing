@@ -106,6 +106,24 @@ export function HomeCta() {
             </Button>
             <Button
               component="a"
+              href="https://mart.ojaa.me"
+              size="large"
+              variant="outlined"
+              sx={{
+                px: 5,
+                py: 1.75,
+                fontSize: '1rem',
+                fontWeight: 600,
+                borderRadius: 2,
+                borderColor: alpha('#fff', 0.3),
+                color: 'common.white',
+                '&:hover': { borderColor: 'common.white', bgcolor: alpha('#fff', 0.07) },
+              }}
+            >
+              Visit Ojaame Mart
+            </Button>
+            <Button
+              component="a"
               href={CONFIG.app.signIn}
               size="large"
               variant="outlined"

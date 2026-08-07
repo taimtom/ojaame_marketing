@@ -22,22 +22,11 @@ const PLAN_TIERS = [
     seatPrice: '₦1,000',
     description: 'For small shops getting started with Ojaame.',
     features: [
-      '₦3,000/month base subscription',
-      '₦1,000/month per extra staff seat',
-      'First store included free',
-      '₦3,000/month per additional store',
-    ],
-    highlighted: false,
-  },
-  {
-    tier: 'standard',
-    title: 'Standard',
-    basePrice: '₦10,000',
-    seatPrice: '₦2,000',
-    description: 'For growing businesses that need more capacity.',
-    features: [
-      '₦10,000/month base subscription',
-      '₦2,000/month per extra staff seat',
+      'Full POS, inventory & customer management',
+      'Essential reports & receipt printing',
+      '2 seats included per store',
+      'Up to 3 team members per store (₦1,000/seat beyond the 2 included)',
+      'Roles & per-user permissions',
       'First store included free',
       '₦3,000/month per additional store',
     ],
@@ -51,7 +40,8 @@ const PLAN_TIERS = [
     description: 'Tailored pricing for larger operations.',
     features: [
       'Custom base subscription',
-      'Custom per-seat pricing',
+      '2 seats included per store',
+      'Custom per-seat pricing beyond included seats',
       'First store included free',
       '₦3,000/month per additional store',
       'Managed by Ojaame team',
@@ -63,24 +53,24 @@ const PLAN_TIERS = [
 const EXAMPLES = [
   {
     name: 'Example A — Basic',
-    details: '1 store, 1 seat',
+    details: '1 store, 2 seats',
     basic: '₦3,000/month',
-    standard: '₦10,000/month',
-    formula: 'Base only — no extra stores or seats',
+    enterprise: 'Custom',
+    formula: 'Base only — 2 included seats, no extras',
   },
   {
     name: 'Example B — Basic',
-    details: '2 stores, 2 seats in first store, 1 seat in second',
-    basic: '₦7,000/month',
-    standard: '₦15,000/month',
-    formula: 'Base + 1 extra store (₦3,000) + 1 extra seat',
+    details: '2 stores, 2 seats each',
+    basic: '₦6,000/month',
+    enterprise: 'Custom',
+    formula: 'Base + 1 extra store (₦3,000)',
   },
   {
     name: 'Example C — Basic',
     details: '1 store, 4 seats',
-    basic: '₦6,000/month',
-    standard: '₦16,000/month',
-    formula: 'Base + 3 extra seats',
+    basic: '₦5,000/month',
+    enterprise: 'Custom',
+    formula: 'Base + 2 extra seats (seats 3 and 4)',
   },
 ];
 
@@ -110,8 +100,8 @@ export function HomePricing() {
             Choose Your Plan
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 640, mx: 'auto' }}>
-            Pick Basic or Standard and pay for extra staff and stores as you grow. Enterprise plans
-            are set up by our team. First recurring charge starts about 1 month after signup.
+            Start on Basic and pay for extra staff and stores as you grow. Enterprise plans are set
+            up by our team. First recurring charge starts about 1 month after signup.
           </Typography>
         </Box>
 
@@ -119,9 +109,11 @@ export function HomePricing() {
           direction={{ xs: 'column', md: 'row' }}
           spacing={3}
           alignItems={{ md: 'stretch' }}
+          justifyContent="center"
+          sx={{ maxWidth: 800, mx: 'auto' }}
         >
           {PLAN_TIERS.map((plan) => (
-            <Box key={plan.tier} sx={{ flex: 1 }}>
+            <Box key={plan.tier} sx={{ flex: 1, maxWidth: { md: 380 } }}>
               <Card
                 sx={{
                   p: 4,
@@ -161,7 +153,7 @@ export function HomePricing() {
 
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 0.5 }}>
                   {plan.tier !== 'enterprise'
-                    ? `+ ${plan.seatPrice}/seat/month beyond included seat`
+                    ? `+ ${plan.seatPrice}/seat/month beyond 2 included seats per store`
                     : 'Contact us for custom rates'}
                 </Typography>
 
@@ -226,8 +218,9 @@ export function HomePricing() {
             How billing works
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-            Every plan includes one free seat per store. Additional stores cost ₦3,000/month each
-            (first store is free). Extra staff seats are billed per store at your plan&apos;s seat rate.
+            Every plan includes two seats per store. Additional stores cost ₦3,000/month each
+            (first store is free). Extra staff seats are billed per store at your plan&apos;s seat
+            rate. Enterprise pricing is set up by our team.
           </Typography>
 
           <Stack spacing={2.5}>
@@ -244,7 +237,7 @@ export function HomePricing() {
                     <strong>Basic:</strong> {example.basic}
                   </Typography>
                   <Typography variant="body2">
-                    <strong>Standard:</strong> {example.standard}
+                    <strong>Enterprise:</strong> {example.enterprise}
                   </Typography>
                 </Stack>
               </Box>

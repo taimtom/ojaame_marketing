@@ -69,7 +69,7 @@ export const _faqs = [
     category: 'billing',
     heading: 'How much does Ojaa Me cost?',
     detail:
-      'We offer Basic (from ₦3,000/month), Standard (from ₦10,000/month), and Enterprise (custom pricing) plans. Each plan includes one store and one staff seat; additional stores and seats are billed separately. See our Pricing page for full details.',
+      'We offer Basic (from ₦3,000/month) and Enterprise (custom pricing). Basic includes one free store and two staff seats per store; extra seats are ₦1,000/month each and additional stores are ₦3,000/month. See our Pricing page for full details.',
   },
   {
     id: 'faq-6',

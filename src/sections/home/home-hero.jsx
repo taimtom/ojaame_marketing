@@ -150,7 +150,7 @@ export function HomeHero() {
             >
               <Button
                 component="a"
-                href={CONFIG.app.signUp}
+                href="#builder"
                 size="large"
                 variant="contained"
                 color="primary"
@@ -164,7 +164,7 @@ export function HomeHero() {
                   boxShadow: `0 8px 24px ${alpha(theme.palette.primary.main, 0.5)}`,
                 }}
               >
-                Get Started Today
+                Try Live Builder
               </Button>
               <Button
                 component="a"
